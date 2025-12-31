@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jihed</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: url("https://cdn.discordapp.com/attachments/1374883188538736703/1376669644424740976/7dcc3f3eebc2fccd2f9dd3146c61c914.png?ex=69563ac4&is=6954e944&hm=e86e7459c9d051dc51a0703d9f6f628e2c3b7740b599ca04064cc50bde4f7ec2&");
+        background-size: cover;
+        font-family: "Courier New", Courier, monospace;
+        color: black;
+        display: flex;
+        justify-items: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        text-align: center;
+      }
+      .image-container img {
+        width: 750px;
+        height: auto;
+        border: 2px saddlebrown;
+        border-radius: 15px;
+        box-shadow: 0 0 15pc blue;
+      }
+      .info {
+        margin-top: 20px;
+        font-size: 1.5em;
+        color: brown;
+        text-shadow: 0px 0px 8px brown, 0px 0px 15px brown, 0px 0px 25px brown;
+        letter-spacing: 4.5px;
+        white-space: pre-wrap;
+      }
+      .text {
+        margin-top: 20px;
+        font-size: 3cm;
+        color: red;
+        text-shadow: 0px 0px 8px brown, 0px 0px 15px brown, 0px 0px 25px brown;
+        letter-spacing: 4.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="image-container">
+      <img
+        src="https://cdn.discordapp.com/attachments/1374883188538736703/1455854742205894740/serpi_bnnner.png?ex=69563de3&is=6954ec63&hm=85d089425c385a702596a372608025ff77bacb55019e51b861f77b8cae55815e&"
+      />
+    </div>
+    <audio autoplay loop>
+      <source src="fiv.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+    <div class="text">Hey there we are here</div>
+    <div class="info" id="ip-info">
+      <strong> IP: <span id="ip"></span></strong> <br />
+      <span><strong>City:</strong> <span id="city"> </span></span><br />
+      <span><strong>Region:</strong> <span id="Region"> </span></span><br />
+      <span><strong>Country:</strong> <span id="Country"> </span></span><br />
+      <span><strong>Location:</strong> <span id="Location"> </span></span><br />
+      <span
+        ><strong>Organization:</strong> <span id="Organization"> </span></span
+      ><br />
+      <span><strong>Timezone:</strong> <span id="Timezone"> </span></span><br />
+    </div>
+    <div class="text">GG : Slo612</div>
+    <script>
+      fetch("https://ipinfo.io/json")
+        .then((Response) => Response.json())
+        .then((data) => {
+          delete data.readme;
+          const InfoDiv = document.getElementById("ip-info");
+          InfoDiv.textContent = JSON.stringfy(data, null, 2);
+        });
+    </script>
+  </body>
+</html>
